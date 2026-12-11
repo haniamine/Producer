@@ -1,0 +1,16 @@
+{
+  // F5 = run TTS Studio from source under the debugger (needs the Python extension).
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "TTS Studio (debug)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "app",
+      "cwd": "${workspaceFolder}",
+      "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}

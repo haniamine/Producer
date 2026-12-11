@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="60" y1="70" x2="196" y2="170" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7C3AED"/>
+      <stop offset="1" stop-color="#0891B2"/>
+    </linearGradient>
+  </defs>
+  <!-- tile -->
+  <rect x="8" y="8" width="240" height="240" rx="60" ry="60" fill="url(#bg)"/>
+  <!-- speech bubble -->
+  <path d="M66 54 H190 A38 38 0 0 1 228 92 V146 A38 38 0 0 1 190 184 H122 L82 216 V184 H66 A38 38 0 0 1 28 146 V92 A38 38 0 0 1 66 54 Z" fill="#FFFFFF"/>
+  <!-- sound wave bars -->
+  <rect x="66"  y="105" width="16" height="30" rx="8" ry="8" fill="url(#bar)"/>
+  <rect x="93"  y="87"  width="16" height="66" rx="8" ry="8" fill="url(#bar)"/>
+  <rect x="120" y="72"  width="16" height="96" rx="8" ry="8" fill="url(#bar)"/>
+  <rect x="147" y="90"  width="16" height="60" rx="8" ry="8" fill="url(#bar)"/>
+  <rect x="174" y="103" width="16" height="34" rx="8" ry="8" fill="url(#bar)"/>
+</svg>

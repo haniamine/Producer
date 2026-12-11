@@ -1,0 +1,4 @@
+# GUI environment only (Python 3.12). The GUI never imports torch:
+# each model gets its own engine venv created by the app (Settings > Install).
+PySide6>=6.8,<7
+uv>=0.5        # used to create engine venvs and install packages fast (falls back to venv + pip)

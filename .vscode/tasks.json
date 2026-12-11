@@ -1,0 +1,67 @@
+{
+  // Terminal > Run Task...   Ctrl+Shift+B = build the exe.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Open TTS Studio",
+      "detail": "Run from source (run.bat: creates .venv on first run)",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": ["/d", "/c", ".\\run.bat"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "silent", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Open TTS Studio (console log)",
+      "detail": "Run from source with the log in the terminal",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": ["/d", "/c", ".\\run.bat", "--console"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build TTS Studio (exe)",
+      "detail": "Unit tests + PyInstaller -> dist\\TTS Studio\\TTS Studio.exe (shares data/engines/models with this folder)",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": ["/d", "/c", ".\\build.bat"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build TTS Studio (portable exe)",
+      "detail": "Same, but the exe keeps its own data/engines/models in its folder (movable)",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": ["/d", "/c", ".\\build.bat", "--portable"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Open built exe",
+      "detail": "dist\\TTS Studio\\TTS Studio.exe (run 'Build TTS Studio (exe)' first)",
+      "type": "process",
+      "command": "${workspaceFolder}\\dist\\TTS Studio\\TTS Studio.exe",
+      "options": { "cwd": "${workspaceFolder}\\dist\\TTS Studio" },
+      "presentation": { "reveal": "silent", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run unit tests",
+      "type": "process",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "unittest", "discover", "-s", "tests", "-v"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "test", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    }
+  ]
+}
